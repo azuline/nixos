@@ -2,11 +2,14 @@
 
 {
   system.stateVersion = "22.11";
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  nix.settings.max-jobs = 8;
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    max-jobs = 8;
+    allowed-users = [ "root" "blissful" ];
+  };
   nixpkgs.config.allowUnfree = true;
   # Doesn't work in Flakes.
   programs.command-not-found.enable = false;
@@ -127,7 +130,6 @@
           "wheel"
           "video"
           "audio"
-          "disk"
           "networkmanager"
           "docker"
           "media"
@@ -143,12 +145,6 @@
   };
 
   hardware.i2c.enable = true;
-
-  # Allow this command to use sudo without password. This allows us to avoid
-  # asking for sudo throughout the backup script.
-  security.sudo.configFile = ''
-    blissful ALL=(ALL:ALL) NOPASSWD: ${pin.pkgs-stable.tomb}/bin/tomb
-  '';
 
   environment = {
     interactiveShellInit = builtins.readFile ./bashrc;
