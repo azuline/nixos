@@ -67,8 +67,6 @@ in
         if specialArgs.sys.monitor != null then
           ''
             ${pkgs.i3}/bin/i3 --get-socketpath && polybar monitor &
-            ${pkgs.i3}/bin/i3 --get-socketpath && polybar monitor2 &
-            ${pkgs.i3}/bin/i3 --get-socketpath && polybar monitor3 &
           ''
         else
           ''
@@ -170,18 +168,6 @@ in
         else
           { }
       );
-      "bar/monitor2" = {
-        "inherit" = "bar/base";
-        monitor = "DP-2-1-6";
-        modules-left = "pad1 date pad1 left1 cpu coretemp pad2 left2 memory pad3 battery pad3 left3";
-        modules-right = "right4 pad4 i3 right3";
-      };
-      "bar/monitor3" = {
-        "inherit" = "bar/base";
-        monitor = "HDMI-1";
-        modules-left = "pad1 date pad1 left1 cpu coretemp pad2 left2 memory pad3 battery pad3 left3";
-        modules-right = "right4 pad4 i3 right3";
-      };
       "bar/neptune" = {
         "inherit" = "bar/base";
         height = "48";

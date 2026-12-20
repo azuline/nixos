@@ -320,7 +320,7 @@
               host = "haiqin";
               nixDir = "/etc/nixos";
               username = "blissful";
-              monitor = "DP-2-1-5";
+              monitor = "HDMI-1";
               theme = "warm";
               chooseBundles = b: [
                 b.cliBundle

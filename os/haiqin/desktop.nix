@@ -36,7 +36,10 @@
 
   hardware.graphics = {
     enable = true;
-    extraPackages = [ pkgs.mesa ];
+    extraPackages = with pkgs; [
+      mesa
+      intel-media-driver # VA-API for Broadwell+ Intel GPUs (iHD)
+    ];
   };
 
   i18n.inputMethod = {
@@ -50,6 +53,9 @@
     XMODIFIERS = "@im=ibus";
     # Make ibus work with Kitty.
     GLFW_IM_MODULE = "ibus";
+    # VA-API hardware video acceleration.
+    LIBVA_DRIVER_NAME = "iHD";
+    MOZ_DISABLE_RDD_SANDBOX = "1";
   };
 
   # https://github.com/NixOS/nixpkgs/issues/401891
