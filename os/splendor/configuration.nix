@@ -2,11 +2,14 @@
 
 {
   system.stateVersion = "22.11";
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  nix.settings.max-jobs = 8;
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    max-jobs = 8;
+    allowed-users = [ "root" "blissful" ];
+  };
   nixpkgs.config.allowUnfree = true;
   # Doesn't work in Flakes.
   programs.command-not-found.enable = false;
@@ -22,7 +25,6 @@
     loader.efi.canTouchEfiVariables = true;
     initrd.luks.devices.root = {
       device = "/dev/disk/by-partuuid/4136449e-c6b2-4de6-962c-8672f7c80e25";
-      preLVM = true;
     };
     # True by default; creates a warning when other parameters are unset. So we
     # disable it. See https://github.com/NixOS/nixpkgs/issues/254807.
@@ -55,12 +57,20 @@
     extraModprobeConfig = ''
       softdep nvidia pre: vfio-pci
     '';
-    initrd.preDeviceCommands = ''
-      DEVS="0000:0b:00.0 0000:0b:00.1 0000:0b:00.2 0000:0b:00.3"
-      for DEV in $DEVS; do
-        echo "vfio-pci" > /sys/bus/pci/devices/$DEV/driver_override
-      done
-    '';
+    initrd.systemd.services.vfio-driver-override = {
+      description = "Reserve VM PCI devices for VFIO";
+      wantedBy = [ "sysinit.target" ];
+      before = [ "systemd-udev-trigger.service" ];
+      after = [ "systemd-udevd.service" ];
+      unitConfig.DefaultDependencies = false;
+      serviceConfig.Type = "oneshot";
+      script = ''
+        DEVS="0000:0b:00.0 0000:0b:00.1 0000:0b:00.2 0000:0b:00.3"
+        for DEV in $DEVS; do
+          echo "vfio-pci" > /sys/bus/pci/devices/$DEV/driver_override
+        done
+      '';
+    };
   };
 
   networking = {
@@ -70,6 +80,7 @@
     firewall = {
       allowedTCPPorts = [
         22000 # syncthing
+        24800 # synergy
         56002 # nicotine
       ];
       # For tailscale https://github.com/tailscale/tailscale/issues/4432.
@@ -119,7 +130,6 @@
           "wheel"
           "video"
           "audio"
-          "disk"
           "networkmanager"
           "docker"
           "media"
@@ -135,12 +145,6 @@
   };
 
   hardware.i2c.enable = true;
-
-  # Allow this command to use sudo without password. This allows us to avoid
-  # asking for sudo throughout the backup script.
-  security.sudo.configFile = ''
-    blissful ALL=(ALL:ALL) NOPASSWD: ${pin.pkgs-stable.tomb}/bin/tomb
-  '';
 
   environment = {
     interactiveShellInit = builtins.readFile ./bashrc;
@@ -177,11 +181,14 @@
       vim
       wget
       wireguard-tools
-      neofetch # Enable/disable this to force a minor rebuild.
+      fastfetch # Enable/disable this to force a minor rebuild.
     ];
   };
 
   virtualisation.docker.enable = true;
   programs.fish.enable = true;
+  services.cron.systemCronJobs = [
+    "0 4 * * * blissful ${pin.exif-mtime-sync}/bin/exif-mtime-sync /home/blissful/images"
+  ];
   services.tailscale.enable = true;
 }

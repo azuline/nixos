@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   services = {
@@ -6,7 +6,10 @@
       enable = true;
       desktopManager.xterm.enable = false;
       windowManager.i3.enable = true;
-      windowManager.i3.extraSessionCommands = "xset r rate 250 25";
+      # Set this on the X server rather than once at i3 startup so it remains
+      # the default when keyboards are reattached or the machine resumes.
+      autoRepeatDelay = 250;
+      autoRepeatInterval = 40; # 25 repeats per second.
       screenSection = ''
         # 1. Stop the driver from cutting power to the port during sleep
         Option "HardDPMS" "false"
@@ -40,6 +43,8 @@
     nvidiaSettings = true;
     # The open source drivers don't work with the 1080Ti.
     open = false;
+    # Pascal GPUs require the 580 legacy branch.
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
 
   i18n.inputMethod = {
@@ -95,8 +100,8 @@
 
   qt = {
     enable = true;
-    platformTheme = "gtk2";
-    style = "gtk2";
+    platformTheme = "gnome";
+    style = "adwaita-dark";
   };
 
   hardware.bluetooth.enable = true;
