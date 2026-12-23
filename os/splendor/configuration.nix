@@ -16,6 +16,7 @@
 
   imports = [
     ./hardware-configuration.nix
+    ../fuse2.nix
     ./desktop.nix
     ./vm.nix
   ];

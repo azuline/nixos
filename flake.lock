@@ -180,11 +180,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795827905,
-        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+        "lastModified": 1798047849,
+        "narHash": "sha256-2i31FPtlkkKcV4AMkHLDzn9FttfS43mB614vQ1CWMcY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+        "rev": "ed41c13dd52700787c21d860c1a916e142d2bd44",
         "type": "github"
       },
       "original": {
@@ -378,26 +378,6 @@
         "type": "github"
       }
     },
-    "opencode-src": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797795816,
-        "narHash": "sha256-6x3SUEiFxIPw4p4CuZAEGQ+voNJ1wEL8XdoYKzJMFs0=",
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "rev": "bf4bb221bb772f0509f80a6c7141e6b91862d9b7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "type": "github"
-      }
-    },
     "pgmigrate-src": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -491,7 +471,6 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "nnn-src": "nnn-src",
         "nsxiv-src": "nsxiv-src",
-        "opencode-src": "opencode-src",
         "pgmigrate-src": "pgmigrate-src",
         "plex-ass": "plex-ass",
         "plex-hama": "plex-hama",

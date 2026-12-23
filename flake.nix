@@ -40,10 +40,6 @@
       url = "github:azuline/rose";
       inputs.nixpkgs.follows = "nixpkgs-rose";
     };
-    opencode-src = {
-      url = "github:anomalyco/opencode";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # Non-flake sources.
     discord-src = {
       url = "https://dl.discordapp.net/apps/linux/0.0.129/discord-0.0.129.tar.gz";
@@ -98,7 +94,6 @@
       presage-src,
       pgmigrate-src,
       rose-src,
-      opencode-src,
       # Non-Nix sources
       discord-src,
       nnn-src,
@@ -155,14 +150,6 @@
               }"
             ];
             doCheck = false;
-          });
-          opencode = opencode-src.packages.${system}.default.overrideAttrs (old: {
-            # Upstream's x86_64 Linux dependency hash is stale for this source pin.
-            node_modules = old.node_modules.overrideAttrs (
-              nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
-                outputHash = "sha256-ORhRyEvo5KBziH7Z2tmyPmo3vuVfw5+HnA4CPPYHCug=";
-              }
-            );
           });
           zoom-us = pkgs-stable.zoom-us;
           # Plata still requires GTK 2, which unstable has removed.
@@ -263,6 +250,7 @@
             splendor = nixpkgs.lib.nixosSystem {
               inherit system;
               specialArgs = {
+                inherit pkgs-stable;
                 pin = {
                   inherit pkgs-stable;
                   inherit (pkgs) exif-mtime-sync;

@@ -13,6 +13,7 @@
 
   imports = [
     ./hardware-configuration.nix
+    ../fuse2.nix
     ./desktop.nix
   ];
 
@@ -116,6 +117,9 @@
   virtualisation.docker.enable = true;
   services.tailscale.enable = true;
   programs.fish.enable = true;
+
+  # For claude-code and others.
+  programs.nix-ld.enable = true;
 
   services.tlp = {
     enable = true;

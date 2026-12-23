@@ -18,6 +18,7 @@
 
   imports = [
     ./hardware-configuration.nix
+    ../fuse2.nix
     ./desktop.nix
     ./torrents.nix
     ./services.nix

@@ -113,7 +113,6 @@
         # ./figma-agent  # Broken.
         ./gh
         ./ghc
-        ./opencode
       ];
 
       home.packages = with pkgs; [
