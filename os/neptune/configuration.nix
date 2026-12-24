@@ -141,6 +141,13 @@
     extraScanners = [ pin.plex-ass ];
   };
 
+  # The daily /tmp cleanup ages out files in Plex's private /tmp, including the
+  # EAC3 decoder's watch folders, which breaks transcoding until a restart.
+  systemd.services.plex = {
+    environment.PLEX_MEDIA_SERVER_TMPDIR = lib.mkForce "/var/cache/plex";
+    serviceConfig.CacheDirectory = "plex";
+  };
+
   environment = {
     interactiveShellInit = builtins.readFile ./bashrc;
     # Unset NixOS default shell aliases.

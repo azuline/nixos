@@ -19,11 +19,18 @@
         layout = "us";
         options = "altwin:swap_lalt_lwin,caps:escape_shifted_capslock";
       };
-      displayManager.sessionCommands = ''
-        ${pkgs.xinput}/bin/xinput --set-prop 'TPPS/2 Elan TrackPoint' 'Evdev Wheel Emulation' 1
-        ${pkgs.xinput}/bin/xinput --set-prop 'TPPS/2 Elan TrackPoint' 'Evdev Wheel Emulation Button' 2
-        ${pkgs.xinput}/bin/xinput --set-prop 'TPPS/2 Elan TrackPoint' 'Evdev Wheel Emulation Axes' 6 7 4 5
-      '';
+      # An InputClass rather than session commands, so the settings survive the
+      # device being re-added, as happens during nixos-rebuild.
+      inputClassSections = [
+        ''
+          Identifier "trackpoint wheel emulation"
+          MatchProduct "TPPS/2 Elan TrackPoint"
+          Option "EmulateWheel" "true"
+          Option "EmulateWheelButton" "2"
+          Option "XAxisMapping" "6 7"
+          Option "YAxisMapping" "4 5"
+        ''
+      ];
     };
     # Disable libinput because I don't want to use the touchpad.
     libinput.enable = false;

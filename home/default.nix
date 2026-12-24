@@ -311,6 +311,7 @@
         ./fonts
         ./i3
         ./i3wsr
+        ./keyrate
         ./picom
         ./polybar
         ./rofi
