@@ -487,11 +487,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786946871,
-        "narHash": "sha256-ue+UbkV4MSfuU7Em2m3DjY2mmaNLflPZMZKLUWGC49A=",
+        "lastModified": 1798172983,
+        "narHash": "sha256-xKV9Z9q2cf8tLFZsA5YsNLsvAGTU0EXlnfGmvK3R3cs=",
         "owner": "azuline",
         "repo": "rose",
-        "rev": "5e254ccbaaad110ec25f3898baaca469ae57b781",
+        "rev": "f1d142b03bec08bb680da6e89b5e206b9c9cab55",
         "type": "github"
       },
       "original": {
