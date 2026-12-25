@@ -16,93 +16,96 @@
         ./tmux
       ];
 
-      home.packages = with pkgs; [
-        flexget
-        autossh
-        bat
-        bc
-        cmake
-        coreutils
-        curl
-        dasel
-        decrypt-frieren
-        decrypt-pdf
-        dnsutils
-        edit-toc
-        exiftool
-        fd
-        ffmpeg
-        file
-        file-uploader
-        findutils
-        fx
-        fzf
-        gawk
-        (lib.setPrio 15 gcc) # it conflicts with clang
-        ghostscript
-        gnumake
-        gnused
-        graphviz
-        hexyl
-        htop
-        imagemagick
-        jq
-        llm
-        mkcert
-        mktorrent
-        moreutils
-        fastfetch
-        nix-search-cli
-        nmap
-        ocrmypdf
-        openssl
-        optipng
-        p7zip
-        (lib.hiPrio parallel-full) # parallel is also part of moreutils
-        pass
-        pdfgrep
-        pdftk
-        pngquant
-        poetry
-        poppler-utils
-        procps
-        pstree
-        python
-        qpdf
-        rclone
-        rename
-        ripgrep
-        rsync
-        socat
-        sox
-        speedtest-cli
-        sqlite-interactive
-        sshfs
-        tailnet-switch
-        tcpdump
-        tectonic
-        termdown
-        tesseract
-        trash-cli
-        tree
-        unixtools.netstat
-        unrar
-        unzip
-        w3m
-        wget
-        whois
-        wireguard-tools
-        woff2
-        xclip
-        pinentry-curses
-        xan
-        yq-go
-        zip
-      ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-        bubblewrap
-        inotify-tools
-        wl-clipboard
-      ];
+      home.packages =
+        with pkgs;
+        [
+          flexget
+          autossh
+          bat
+          bc
+          cmake
+          coreutils
+          curl
+          dasel
+          decrypt-frieren
+          decrypt-pdf
+          dnsutils
+          edit-toc
+          exiftool
+          fd
+          ffmpeg
+          file
+          file-uploader
+          findutils
+          fx
+          fzf
+          gawk
+          (lib.setPrio 15 gcc) # it conflicts with clang
+          ghostscript
+          gnumake
+          gnused
+          graphviz
+          hexyl
+          htop
+          imagemagick
+          jq
+          llm
+          mkcert
+          mktorrent
+          moreutils
+          fastfetch
+          nix-search-cli
+          nmap
+          ocrmypdf
+          openssl
+          optipng
+          p7zip
+          (lib.hiPrio parallel-full) # parallel is also part of moreutils
+          pass
+          pdfgrep
+          pdftk
+          pngquant
+          poetry
+          poppler-utils
+          procps
+          pstree
+          python
+          qpdf
+          rclone
+          rename
+          ripgrep
+          rsync
+          socat
+          sox
+          speedtest-cli
+          sqlite-interactive
+          sshfs
+          tailnet-switch
+          tcpdump
+          tectonic
+          termdown
+          tesseract
+          trash-cli
+          tree
+          unixtools.netstat
+          unrar
+          unzip
+          w3m
+          wget
+          whois
+          wireguard-tools
+          woff2
+          xclip
+          pinentry-curses
+          xan
+          yq-go
+          zip
+        ]
+        ++ lib.optionals stdenv.hostPlatform.isLinux [
+          bubblewrap
+          inotify-tools
+          wl-clipboard
+        ];
     };
 
   devBundle =
@@ -195,7 +198,7 @@
     { pkgs, lib, ... }:
     {
       imports = [
-        ./rose
+        ./music
         ./mpv
       ];
 

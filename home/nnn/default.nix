@@ -8,9 +8,9 @@ let
       (old: {
         src = srcs.nnn-src;
         # Our fork uses #if defined rather than #ifdef in this block.
-        patches = builtins.filter (
-          patch: builtins.baseNameOf patch != "darwin-fix-file-mime-opts.patch"
-        ) (old.patches or [ ]);
+        patches = builtins.filter (patch: builtins.baseNameOf patch != "darwin-fix-file-mime-opts.patch") (
+          old.patches or [ ]
+        );
         postPatch = (old.postPatch or "") + ''
           substituteInPlace src/nnn.c --replace-fail \
             $'#if defined(__APPLE__)\n#define FILE_MIME_OPTS "-bIL"\n#elif !defined(__sun)' \
@@ -91,7 +91,7 @@ in
         c = "copy-highlighted";
         f = "fzopen";
         i = "imgview";
-        r = "rose";
+        r = "music";
         ";" = "preview-tui";
       };
       # We vendor plugins in order to be able to add our own.

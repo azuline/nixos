@@ -8,8 +8,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     # Stable channel for compatibility packages and server services.
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
-    # Rose still requires llfuse, which was removed in 26.05.
-    nixpkgs-rose.url = "github:nixos/nixpkgs/cd648d6ea62bc0ffba91e61fcfe5e33c1e2004b1";
+    # Music still requires llfuse, which was removed in 26.05.
+    nixpkgs-music.url = "github:nixos/nixpkgs/cd648d6ea62bc0ffba91e61fcfe5e33c1e2004b1";
     # Most up to date nixpkgs, for specific bug fixes.
     nixpkgs-latest.url = "github:nixos/nixpkgs/master";
     # Old nixpkgs.
@@ -36,9 +36,9 @@
       url = "github:peterldowns/pgmigrate";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
-    rose-src = {
-      url = "github:azuline/rose";
-      inputs.nixpkgs.follows = "nixpkgs-rose";
+    music-src = {
+      url = "github:azuline/music";
+      inputs.nixpkgs.follows = "nixpkgs-music";
     };
     # Non-flake sources.
     discord-src = {
@@ -85,7 +85,7 @@
       home-manager,
       nixpkgs,
       nixpkgs-stable,
-      nixpkgs-rose,
+      nixpkgs-music,
       nixpkgs-latest,
       nixpkgs-old,
       nix-darwin,
@@ -93,7 +93,7 @@
       nix-search-cli-src,
       presage-src,
       pgmigrate-src,
-      rose-src,
+      music-src,
       # Non-Nix sources
       discord-src,
       nnn-src,
@@ -133,8 +133,8 @@
         };
         pins = {
           nix-search-cli = nix-search-cli-src.packages.${system}.nix-search;
-          rose-py = rose-src.packages.${system}.rose-py;
-          rose-cli = rose-src.packages.${system}.rose-cli;
+          music-py = music-src.packages.${system}.music-py;
+          music-cli = music-src.packages.${system}.music-cli;
           presage = presage-src.defaultPackage.${system};
           # Upstream's package still requires the removed Go 1.24 builder.
           pgmigrate = pkgs-stable.buildGoModule (finalAttrs: {
@@ -169,8 +169,8 @@
           inherit (pkgs-latest) biome telegram-desktop zed-editor;
         };
         pkgs = import ./pkgs {
-          # Keep the custom Python environment compatible with Rose and llfuse.
-          inherit (nixpkgs-rose.legacyPackages.${system}) python313;
+          # Keep the custom Python environment compatible with music and llfuse.
+          inherit (nixpkgs-music.legacyPackages.${system}) python313;
           inherit
             system
             nixpkgs

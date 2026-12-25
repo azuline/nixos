@@ -1,4 +1,4 @@
-{ rose-py, python313 }:
+{ music-py, python313 }:
 
 python313.withPackages (
   ps: with ps; [
@@ -10,7 +10,7 @@ python313.withPackages (
     aiohttp
     passlib
     pid
-    rose-py
+    music-py
     z3-solver
     # CLI Tools
     sh

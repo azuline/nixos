@@ -84,5 +84,5 @@ writeShellScriptBin "bar-now-playing" ''
     max_len=120
   fi
 
-  get_property path | xargs -d'\n' rose tracks print | now_playing | trim "$max_len"
+  get_property path | xargs -d'\n' music tracks print | now_playing | trim "$max_len"
 ''

@@ -9,8 +9,6 @@ play_tracks_executor() {
     existing="$(ps x | grep 'playmusic-mpv' | grep -v grep | awk '{print $1}')"
     [ -n "$existing" ] && echo "$existing" | xargs -n1 kill
 
-    echo "$1" >> /tmp/rosedbg
-
     echo "$1" | tr '\n' '\0' | \
         xargs -0 mpv \
             --force-window \
@@ -110,28 +108,28 @@ case "$action" in
     n) # Toggle the new-ness of a release.
         release="$(get_selected_release "$node")"
         [ -z "$release" ] && exit 1
-        rose releases toggle-new -- "$release"
+        music releases toggle-new -- "$release"
         ;;
     f) # Toggle the favorite-ness of a release.
         release="$(get_selected_release "$node")"
         [ -z "$release" ] && exit 1
-        rose releases toggle-favorite -- "$release"
+        music releases toggle-favorite -- "$release"
         ;;
     e) # Edit a release/collage/playlist's metadata.
         edit() {
             collage="$(get_selected_collage "$node")"
             if [ -n "$collage" ]; then
-                rose collages edit -- "$collage"
+                music collages edit -- "$collage"
                 return
             fi
             playlist="$(get_selected_playlist "$node")"
             if [ -n "$playlist" ]; then
-                rose playlists edit -- "$playlist"
+                music playlists edit -- "$playlist"
                 return
             fi
             release="$(get_selected_release "$node")"
             if [ -n "$release" ]; then
-                rose releases edit -- "$release"
+                music releases edit -- "$release"
                 return
             fi
             exit 1

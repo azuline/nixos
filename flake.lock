@@ -96,6 +96,24 @@
       }
     },
     "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_3": {
       "locked": {
         "lastModified": 1676283394,
         "narHash": "sha256-XX2f9c3iySLCw54rJ/CZs+ZK6IQy7GXNY4nSOyu2QG4=",
@@ -110,9 +128,9 @@
         "type": "github"
       }
     },
-    "flake-utils_3": {
+    "flake-utils_4": {
       "inputs": {
-        "systems": "systems_2"
+        "systems": "systems_3"
       },
       "locked": {
         "lastModified": 1710146030,
@@ -128,31 +146,13 @@
         "type": "github"
       }
     },
-    "flake-utils_4": {
+    "flake-utils_5": {
       "locked": {
         "lastModified": 1659877975,
         "narHash": "sha256-zllb8aq3YO3h8B/U0/J1WBgAL8EX5yWf5pMj3G0NAmc=",
         "owner": "numtide",
         "repo": "flake-utils",
         "rev": "c0e246b9b83f637f4681389ecabcb2681b4f3af0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "flake-utils_5": {
-      "inputs": {
-        "systems": "systems_3"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
         "type": "github"
       },
       "original": {
@@ -190,6 +190,27 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "music-src": {
+      "inputs": {
+        "flake-utils": "flake-utils_2",
+        "nixpkgs": [
+          "nixpkgs-music"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798173733,
+        "narHash": "sha256-ZonBzM+ntFZgv1Z3QOGg09+DiGijEhTVMX37aY7I1zw=",
+        "owner": "azuline",
+        "repo": "music",
+        "rev": "7cab4e28a3fbe04493dffb832b02335edf9223d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "azuline",
+        "repo": "music",
         "type": "github"
       }
     },
@@ -246,7 +267,7 @@
     "nix-search-cli-src": {
       "inputs": {
         "flake-compat": "flake-compat",
-        "flake-utils": "flake-utils_2",
+        "flake-utils": "flake-utils_3",
         "nix-filter": "nix-filter",
         "nixpkgs": [
           "nixpkgs"
@@ -298,6 +319,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-music": {
+      "locked": {
+        "lastModified": 1783375776,
+        "narHash": "sha256-pg6hLjDeAWaUOzh2JM2Cw0BwYpGtOyNr6A4FBwP9Ymo=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "cd648d6ea62bc0ffba91e61fcfe5e33c1e2004b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "cd648d6ea62bc0ffba91e61fcfe5e33c1e2004b1",
+        "type": "github"
+      }
+    },
     "nixpkgs-old": {
       "locked": {
         "lastModified": 1717939328,
@@ -311,22 +348,6 @@
         "owner": "nixos",
         "repo": "nixpkgs",
         "rev": "a7d87b7f9b63f97c43269fa902eb89851b379687",
-        "type": "github"
-      }
-    },
-    "nixpkgs-rose": {
-      "locked": {
-        "lastModified": 1783375776,
-        "narHash": "sha256-pg6hLjDeAWaUOzh2JM2Cw0BwYpGtOyNr6A4FBwP9Ymo=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "cd648d6ea62bc0ffba91e61fcfe5e33c1e2004b1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "cd648d6ea62bc0ffba91e61fcfe5e33c1e2004b1",
         "type": "github"
       }
     },
@@ -381,7 +402,7 @@
     "pgmigrate-src": {
       "inputs": {
         "flake-compat": "flake-compat_2",
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_4",
         "nix-filter": "nix-filter_2",
         "nixpkgs": [
           "nixpkgs-stable"
@@ -435,7 +456,7 @@
     },
     "presage-src": {
       "inputs": {
-        "flake-utils": "flake-utils_4",
+        "flake-utils": "flake-utils_5",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -462,12 +483,13 @@
         "flake-utils": "flake-utils",
         "handy-src": "handy-src",
         "home-manager": "home-manager",
+        "music-src": "music-src",
         "nix-darwin": "nix-darwin",
         "nix-search-cli-src": "nix-search-cli-src",
         "nixpkgs": "nixpkgs",
         "nixpkgs-latest": "nixpkgs-latest",
+        "nixpkgs-music": "nixpkgs-music",
         "nixpkgs-old": "nixpkgs-old",
-        "nixpkgs-rose": "nixpkgs-rose",
         "nixpkgs-stable": "nixpkgs-stable",
         "nnn-src": "nnn-src",
         "nsxiv-src": "nsxiv-src",
@@ -475,29 +497,7 @@
         "plex-ass": "plex-ass",
         "plex-hama": "plex-hama",
         "presage-src": "presage-src",
-        "rose-src": "rose-src",
         "zathura-pdf-mupdf-src": "zathura-pdf-mupdf-src"
-      }
-    },
-    "rose-src": {
-      "inputs": {
-        "flake-utils": "flake-utils_5",
-        "nixpkgs": [
-          "nixpkgs-rose"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798172983,
-        "narHash": "sha256-xKV9Z9q2cf8tLFZsA5YsNLsvAGTU0EXlnfGmvK3R3cs=",
-        "owner": "azuline",
-        "repo": "rose",
-        "rev": "f1d142b03bec08bb680da6e89b5e206b9c9cab55",
-        "type": "github"
-      },
-      "original": {
-        "owner": "azuline",
-        "repo": "rose",
-        "type": "github"
       }
     },
     "systems": {
