@@ -201,11 +201,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798173733,
-        "narHash": "sha256-ZonBzM+ntFZgv1Z3QOGg09+DiGijEhTVMX37aY7I1zw=",
+        "lastModified": 1798291786,
+        "narHash": "sha256-sGs0cmZPeWBfm649uqeX57RSomIufaRAm0IiuUJuuys=",
         "owner": "azuline",
         "repo": "music",
-        "rev": "7cab4e28a3fbe04493dffb832b02335edf9223d0",
+        "rev": "8f556e57e4051caf8315a586607171cd057642ec",
         "type": "github"
       },
       "original": {

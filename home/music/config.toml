@@ -2,6 +2,7 @@ music_source_dir = "~/.music-source"
 ignore_release_directories = [ ".stversions" ]
 rename_source_files = true
 write_parent_genres = true
+extract_embedded_cover_arts = true
 
 artist_aliases = [
     # Parents
@@ -36,12 +37,38 @@ artist_aliases = [
     { artist = "Loossemble", aliases = ["ViVi", "HyunJin", "Go Won", "HyeJu", "YeoJin"] },
 ]
 
+label_aliases = [
+    { label = "Hypnus", aliases = ["Aedi"] },
+    { label = "Basic Channel", aliases = ["Maurizio"] },
+    { label = "Dream Catalogue", aliases = ["Virtual Dream Plaza"] },
+]
+
 [vfs]
 mount_dir = "~/tunes"
 
 hide_genres_with_only_new_releases = true
 hide_descriptors_with_only_new_releases = true
 hide_labels_with_only_new_releases = true
+
+pinned_prefix = "✦ "
+# artists_pinned = []
+genres_pinned = [
+    "City Pop",
+    "K-Pop",
+    "Techno",
+]
+labels_pinned = [
+    "Club Moniker",
+    "De Rio",
+    "Her",
+    "Home Normal",
+    "Hypnus",
+    "Menace UK",
+    "Non Series",
+    "Regelbau",
+    "SLINK",
+    "Terra Magica",
+]
 
 artists_blacklist = [
     # Incidentals.
@@ -183,12 +210,13 @@ artists_blacklist = [
     "Wilhelm Kempff",
 ]
 
+
 [path_templates]
 default.release = """
 {% if new %}^{% endif %}
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ (originaldate or releasedate).year }}){% endif %}
@@ -219,7 +247,7 @@ source.release = """
 {% if releasetype == "loosetrack" %} {{ "{" }}z{{ "}" }}{% endif %}
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ (originaldate or releasedate).year }}){% endif %}
@@ -231,11 +259,15 @@ source.release = """
     {% if edition %}({{ edition }}){% endif %}
 {% endif %}
 """
-releases.release = """
+
+[[vfs.views]]
+name = "1. Releases"
+entity = "release"
+path_templates.release = """
 {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if releasetype == "single" %}x{% endif %}{% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if releasetype == "single" %}x{% endif %}{% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ originaldate or releasedate }}){% endif %}
@@ -251,10 +283,15 @@ releases.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-releases_new.release = """
+
+[[vfs.views]]
+name = "1. Releases - New"
+entity = "release"
+matcher = "new:^true$"
+path_templates.release = """
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if releasetype == "single" %}x{% endif %}{% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if releasetype == "single" %}x{% endif %}{% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ originaldate or releasedate }}){% endif %}
@@ -270,10 +307,15 @@ releases_new.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-releases_favorite.release = """
+
+[[vfs.views]]
+name = "1. Releases - Favorites"
+entity = "release"
+matcher = "favorite:^true$"
+path_templates.release = """
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if releasetype == "single" %}x{% endif %}{% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if releasetype == "single" %}x{% endif %}{% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ originaldate or releasedate }}){% endif %}
@@ -289,12 +331,16 @@ releases_favorite.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-releases_added_on.release = """
+
+[[vfs.views]]
+name = "1. Releases - Added On"
+entity = "release"
+path_templates.release = """
 [{{ added_at[:10] }}.{{ added_at[11:13] }}]
 {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if releasetype == "single" %}x{% endif %}{% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if releasetype == "single" %}x{% endif %}{% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ originaldate or releasedate }}){% endif %}
@@ -310,12 +356,16 @@ releases_added_on.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-releases_released_on.release = """
+
+[[vfs.views]]
+name = "1. Releases - Released On"
+entity = "release"
+path_templates.release = """
 [{{ originaldate or releasedate or "0000" }}]
 {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
 {% else %}
@@ -328,7 +378,11 @@ releases_released_on.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-artists.release = """
+
+[[vfs.views]]
+name = "2. Artists"
+entity = "artist"
+path_templates.release = """
 [{{ releasetype | releasetypefmt }}]
 {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
 {% if releasedate or originaldate %}{{ (originaldate or releasedate) }}.{% else %}0000-00-00.{% endif %}
@@ -338,7 +392,11 @@ artists.release = """
 {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
 {% if rating %}[{{ rating }}]{% endif %}
 """
-genres.release = """
+
+[[vfs.views]]
+name = "3. Genres"
+entity = "genre"
+path_templates.release = """
 {% if context.genre in ["Classical Music", "Western Classical Music"] %}
     {% if context.genre not in genres + parentgenres %}[SEC]{% endif %}
     {% if releaseartists.composer | length == 0 %}
@@ -377,7 +435,15 @@ genres.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-labels.release = """
+
+[[vfs.views]]
+name = "4. Descriptors"
+entity = "descriptor"
+
+[[vfs.views]]
+name = "5. Labels"
+entity = "label"
+path_templates.release = """
 {% if context.label in ["Regelbau", "Basic Channel", "Ilian Tape"] %}
     [{{ catalognumber }}]
     {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
@@ -396,12 +462,21 @@ labels.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-collages.release = """
+
+[[vfs.views]]
+name = "6. Loose Tracks"
+entity = "release"
+matcher = "releasetype:^loosetrack$"
+
+[[vfs.views]]
+name = "7. Collages"
+entity = "collage"
+path_templates.release = """
 {{ position }}.
 {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
 {% if "Classical Music" in genres + parentgenres and releaseartists.composer | length > 0 %}
     {{ releaseartists.composer | map(attribute='name') | map('lastname') | arrayfmt }} -
-    {% if releasetype == "single" %}x{% endif %}{% if compositionyear %}{{ compositionyear }}.{% endif %}
+    {% if releasetype == "single" %}x{% endif %}{% if compositiondate %}{{ compositiondate.year }}.{% endif %}
     {{ releasetitle }} -
     {{ releaseartists | artistsfmt(omit=["composer", "guest"]) }}
     {% if releasedate or originaldate %}({{ originaldate or releasedate }}){% endif %}
@@ -418,7 +493,11 @@ collages.release = """
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
 """
-playlists = """
+
+[[vfs.views]]
+name = "8. Playlists"
+entity = "playlist"
+path_templates.track = """
 {% if context.playlist.startswith("genre_") and (originaldate or releasedate) %}
     [{{ originaldate or releasedate }}]
 {% else %}
