@@ -512,33 +512,33 @@ path_templates.track = """
 matcher = "artist:,"
 actions = ["split:,"]
 ignore = [
-    "artist:^Seo Taiji, Boys$",
-    "artist:^Benedictine Monks Of The Abbey Of St. Maurice & St. Maur, Clervaux$",
+    "artist:'^Seo Taiji, Boys$'",
+    "artist:'^Benedictine Monks Of The Abbey Of St. Maurice & St. Maur, Clervaux$'",
 ]
 [[stored_metadata_rules]]
-matcher = "artist: & "
-actions = ["split: & "]
+matcher = "artist:' & '"
+actions = ["split:' & '"]
 ignore = [
-    "artist:^Eli & Fur$",
-    "artist:^Jos & Eli$",
-    "artist:^Camo & Krooked$",
-    "artist:^Drumsound & Bassline Smith$",
-    "artist:^Benedictine Monks Of The Abbey Of St. Maurice & St. Maur, Clervaux$",
-    "artist:^Irene & Seulgi$",
-    "artist:^Bread & Butter$",
+    "artist:'^Eli & Fur$'",
+    "artist:'^Jos & Eli$'",
+    "artist:'^Camo & Krooked$'",
+    "artist:'^Drumsound & Bassline Smith$'",
+    "artist:'^Benedictine Monks Of The Abbey Of St. Maurice & St. Maur, Clervaux$'",
+    "artist:'^Irene & Seulgi$'",
+    "artist:'^Bread & Butter$'",
 ]
 [[stored_metadata_rules]]
 matcher = "artist:\\\\"
 actions = ["split:\\\\"]
 [[stored_metadata_rules]]
-matcher = "artist: // "
-actions = ["split: // "]
+matcher = "artist:' // '"
+actions = ["split:' // '"]
 [[stored_metadata_rules]]
-matcher = "artist: with "
-actions = ["split: with "]
+matcher = "artist:' with '"
+actions = ["split:' with '"]
 [[stored_metadata_rules]]
-matcher = "artist: + "
-actions = ["split: + "]
+matcher = "artist:' + '"
+actions = ["split:' + '"]
 
 # Disk number fixing
 [[stored_metadata_rules]]
@@ -573,12 +573,8 @@ actions = ["sed:”:\""]
 
 # Release type heuristics.
 [[stored_metadata_rules]]
-matcher = "releasetitle: EP$"
-actions = ["releasetype/replace:ep", "releasetitle/sed: ?-? EP$:"]
-ignore = [
-    "releasetitle:^The Get Silly EP$",
-    "releasetitle:^The Up Down Left Right EP$",
-]
+matcher = "releasetitle:' EP$'"
+actions = ["releasetype/replace:ep", "releasetitle/sed:' ?-? EP$:'"]
 
 # Genre normalization heuristics.
 [[stored_metadata_rules]]
@@ -589,13 +585,13 @@ matcher = "genre://"
 actions = ["split://"]
 [[stored_metadata_rules]]
 matcher = "genre:^Classical$"
-actions = ["replace:Classical Music"]
+actions = ["replace:'Classical Music'"]
 [[stored_metadata_rules]]
-matcher = "genre:^Drum n Bass$"
-actions = ["replace:Drum and Bass"]
+matcher = "genre:'^Drum n Bass$'"
+actions = ["replace:'Drum and Bass'"]
 [[stored_metadata_rules]]
-matcher = "genre:^Drum & Bass$"
-actions = ["replace:Drum and Bass"]
+matcher = "genre:'^Drum & Bass$'"
+actions = ["replace:'Drum and Bass'"]
 [[stored_metadata_rules]]
 matcher = "genre:^kpop$:i"
 actions = ["replace:K-Pop"]
@@ -611,29 +607,29 @@ actions = ["replace:J-Pop"]
 
 # Label normalization heuristics.
 [[stored_metadata_rules]]
-matcher = "label: LLC$"
-actions = ["sed:,? LLC$:"]
+matcher = "label:' LLC$'"
+actions = ["sed:',? LLC$':"]
 [[stored_metadata_rules]]
-matcher = "label: CG$"
-actions = ["sed: CG$:"]
+matcher = "label:' CG$'"
+actions = ["sed:' CG$':"]
 [[stored_metadata_rules]]
-matcher = "label: Entertainment$"
-actions = ["sed: Entertainment$:"]
+matcher = "label:' Entertainment$'"
+actions = ["sed:' Entertainment$':"]
 [[stored_metadata_rules]]
-matcher = "label: Group"
-actions = ["sed: Group$:"]
+matcher = "label:' Group'"
+actions = ["sed:' Group$':"]
 [[stored_metadata_rules]]
-matcher = "label: Record"
-actions = ["sed: Record(ing)?s?$:"]
+matcher = "label:' Record'"
+actions = ["sed:' Record(ing)?s?$':"]
 [[stored_metadata_rules]]
-matcher = "label: Music$"
-actions = ["sed: Music$:"]
+matcher = "label:' Music$'"
+actions = ["sed:' Music$':"]
 ignore = [
-    "label:^Techno is the Devil's Music",
+    "label:'^Techno is the Devil''s Music$'",
 ]
 [[stored_metadata_rules]]
-matcher = "label: MUSIC$"
-actions = ["sed: MUSIC$:"]
+matcher = "label:' MUSIC$'"
+actions = ["sed:' MUSIC$':"]
 [[stored_metadata_rules]]
 matcher = "label:,"
 actions = ["split:,"]
@@ -644,47 +640,3 @@ ignore = [
     "label:^I/AM/ME$",
     "label:^CBS/Sony$",
 ]
-
-# Artist normalization.
-[[stored_metadata_rules]]
-matcher = "artist:^ROSÉ$"
-actions = ["replace:ROSE"]
-[[stored_metadata_rules]]
-matcher = "artist:^heize$:i"
-actions = ["replace:Heize"]
-[[stored_metadata_rules]]
-matcher = "artist:^Yukika$"
-actions = ["replace:YUKIKA"]
-[[stored_metadata_rules]]
-matcher = "artist:^유키카$"
-actions = ["replace:YUKIKA"]
-[[stored_metadata_rules]]
-matcher = "artist:^강혜원$"
-actions = ["replace:Kang Hyewon"]
-[[stored_metadata_rules]]
-matcher = "artist:^조유리$"
-actions = ["replace:Jo Yuri"]
-[[stored_metadata_rules]]
-matcher = "artist:^소녀시대$"
-actions = ["replace:Girls' Generation"]
-[[stored_metadata_rules]]
-matcher = "artist:^가인$"
-actions = ["replace:Gain"]
-[[stored_metadata_rules]]
-matcher = "artist:^브라운아이드걸스$"
-actions = ["replace:Brown Eyed Girls"]
-[[stored_metadata_rules]]
-matcher = "artist:^태연$"
-actions = ["replace:Taeyeon"]
-[[stored_metadata_rules]]
-matcher = "artist:^TAEYEON$"
-actions = ["replace:Taeyeon"]
-[[stored_metadata_rules]]
-matcher = "artist:^러블리즈$"
-actions = ["replace:Lovelyz"]
-[[stored_metadata_rules]]
-matcher = "artist:^Béla Bartók$"
-actions = ["replace:Bela Bartok"]
-[[stored_metadata_rules]]
-matcher = "artist:^Leoš Janáček$"
-actions = ["replace:Leos Janacek"]
