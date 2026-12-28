@@ -201,15 +201,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798405863,
-        "narHash": "sha256-sSU20K3ziWdIg5az/0G35fc0CGq1PZGCa2Dg10qG8YY=",
+        "lastModified": 1798491443,
+        "narHash": "sha256-xXkZwEdk8ouLdbx3jn1evPnuIBxxiV5fkajJNwBRDMU=",
         "owner": "azuline",
         "repo": "music",
-        "rev": "9fcd0d7d432b16875089cb81a4c271a910cb25ae",
+        "rev": "bd86625f911b5e4536885797d3ec663b6dec4fcf",
         "type": "github"
       },
       "original": {
         "owner": "azuline",
+        "ref": "rust-rewrite",
         "repo": "music",
         "type": "github"
       }
