@@ -224,13 +224,13 @@ default.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ (originaldate or releasedate).year }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
 {% endif %}
 """
 default.track = """
-{% if disctotal > 1 %}{{ discnumber.rjust(2, '0') }}-{% endif %}{{ tracknumber.rjust(2, '0') }}.
+{% if disctotal > 1 %}{{ discnumber | rjust(2, '0') }}-{% endif %}{{ tracknumber | rjust(2, '0') }}.
 {% if trackartists.main != releaseartists.main %}{{ trackartists.main | artistsarrayfmt }} -{% endif %}
 {{ tracktitle }}
 {% if trackartists.guest %}(feat. {{ trackartists.guest | artistsarrayfmt }}){% endif %}
@@ -255,7 +255,7 @@ source.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ (originaldate or releasedate).year }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
 {% endif %}
 """
@@ -276,7 +276,7 @@ path_templates.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ originaldate or releasedate }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
     {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
@@ -300,7 +300,7 @@ path_templates.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ originaldate or releasedate }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
     {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
@@ -324,7 +324,7 @@ path_templates.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ originaldate or releasedate }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
     {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
@@ -349,7 +349,7 @@ path_templates.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ originaldate or releasedate }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
     {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
@@ -371,7 +371,7 @@ path_templates.release = """
 {% else %}
     {{ releaseartists | artistsfmt }} -
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
     {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
@@ -428,7 +428,7 @@ path_templates.release = """
     {% if new %}⚪{% elif not favorite %}☺️{% else %}✴️{% endif %}
     {{ releaseartists | artistsfmt }} -
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% set altgenres = genres | reject("eq", context.genre) | list %}
     {% if altgenres | length > 0 %}[{{ altgenres | arrayfmt }}]{% endif %}
@@ -450,14 +450,14 @@ path_templates.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ (originaldate or releasedate).year }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if rating %}[{{ rating }}]{% endif %}
 {% else %}
     [{{ originaldate or releasedate or "0000-00-00" }}]{% if new %}^{% endif %}
     {{ releaseartists | artistsfmt }} -
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if rating %}[{{ rating }}]{% endif %}
 {% endif %}
@@ -486,7 +486,7 @@ path_templates.release = """
     {{ releaseartists | artistsfmt }} -
     {% if releasedate or originaldate %}{{ originaldate or releasedate }}.{% endif %}
     {{ releasetitle }}
-    {% if releasetype == "single" or (releasetype == "ep" and not releasetitle.endswith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
+    {% if releasetype == "single" or (releasetype == "ep" and releasetitle is not endingwith("EP")) %}- {{ releasetype | releasetypefmt }}{% endif %}
     {% if edition %}({{ edition }}){% endif %}
     {% if genres %}[{{ genres | arrayfmt }}]{% endif %}
     {% if labels %}{{ '{' }}{{ labels | arrayfmt }}{{ '}' }}{% endif %}
@@ -498,7 +498,7 @@ path_templates.release = """
 name = "8. Playlists"
 entity = "playlist"
 path_templates.track = """
-{% if context.playlist.startswith("genre_") and (originaldate or releasedate) %}
+{% if context.playlist is startingwith("genre_") and (originaldate or releasedate) %}
     [{{ originaldate or releasedate }}]
 {% else %}
     {{ position }}.

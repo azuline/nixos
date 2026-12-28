@@ -37,7 +37,7 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
     music-src = {
-      url = "github:azuline/music";
+      url = "github:azuline/music/rust-rewrite";
       inputs.nixpkgs.follows = "nixpkgs-music";
     };
     # Non-flake sources.
@@ -134,7 +134,7 @@
         pins = {
           nix-search-cli = nix-search-cli-src.packages.${system}.nix-search;
           music-py = music-src.packages.${system}.music-py;
-          music-cli = music-src.packages.${system}.music-cli;
+          music-cli = music-src.packages.${system}.music;
           presage = presage-src.defaultPackage.${system};
           # Upstream's package still requires the removed Go 1.24 builder.
           pgmigrate = pkgs-stable.buildGoModule (finalAttrs: {
